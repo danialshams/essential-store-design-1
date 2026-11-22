@@ -35,7 +35,8 @@ export function AtelierHome({ store }: { store: StoreData }) {
       <div className="atelier-hero-photo" data-cine-photo>
         <picture>
           <source media="(max-width: 760px)" srcSet={heroMobile} />
-          <Image src={heroDesktop} alt="کمپین جدید پوشاک و اکسسوری" fill priority
+          <Image src={heroDesktop} alt="کمپین جدید پوشاک و اکسسوری" fill
+            loading="eager" fetchPriority="high" decoding="async"
             sizes="100vw" unoptimized className="atelier-hero-image" />
         </picture>
       </div>
