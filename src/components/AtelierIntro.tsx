@@ -27,7 +27,14 @@ export function AtelierIntro() {
   );
 
   useEffect(() => {
-    if (played || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const ua=navigator.userAgent;
+    const oldIOS=/iP(?:hone|ad|od)/.test(ua)&&/OS (?:[0-9]|1[0-5])_/.test(ua);
+    const memory=(navigator as Navigator & {deviceMemory?:number}).deviceMemory;
+    // Paper-curl WebGL can exhaust the GPU on old phones. Preserve the hero
+    // instead of blocking the storefront behind the intro.
+    if (played || oldIOS || (typeof memory==="number"&&memory<=2) ||
+      (navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=2) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       played = true;
       setPhase("done");
       window.dispatchEvent(new Event("atelier:intro-complete"));
